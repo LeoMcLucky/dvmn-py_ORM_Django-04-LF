@@ -1,4 +1,6 @@
 from django.db import models  # noqa F401
+from django.utils import timezone
+
 
 # your models here
 
@@ -15,3 +17,5 @@ class PokemonEntity(models.Model):
     latitude = models.FloatField()
     longitude = models.FloatField()
     pokemon = models.ForeignKey(Pokemon, on_delete=models.CASCADE)
+    appeared_at = models.DateTimeField(default=timezone.now)
+    disappeared_at = models.DateTimeField(default=timezone.now)
