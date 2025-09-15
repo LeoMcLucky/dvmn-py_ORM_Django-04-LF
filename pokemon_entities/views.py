@@ -4,7 +4,7 @@ import json
 from django.http import HttpResponseNotFound
 from django.shortcuts import render
 from pokemon_entities.models import Pokemon, PokemonEntity
-
+from django.utils.timezone import localtime
 
 MOSCOW_CENTER = [55.751244, 37.618423]
 DEFAULT_IMAGE_URL = (
@@ -32,12 +32,17 @@ def show_all_pokemons(request):
     pokemons = Pokemon.objects.all()
 
     folium_map = folium.Map(location=MOSCOW_CENTER, zoom_start=12)
+    now = localtime()
     for pokemon in pokemons:
-        for pokemon_entity in pokemon.pokemonentity_set.all():
+        for pokemon_entity in pokemon.pokemonentity_set.filter(
+            appeared_at__lte=now,
+            disappeared_at__gte=now
+        ):
             add_pokemon(
-                folium_map, pokemon_entity.latitude,
-                pokemon_entity.longitude, request.build_absolute_uri(
-                    pokemon.photo.url)
+                folium_map,
+                pokemon_entity.latitude,
+                pokemon_entity.longitude,
+                request.build_absolute_uri(pokemon.photo.url)
             )
 
     pokemons_on_page = []
