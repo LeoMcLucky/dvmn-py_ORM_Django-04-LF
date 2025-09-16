@@ -1,5 +1,4 @@
 import folium
-import json
 
 from django.http import HttpResponseNotFound
 from django.shortcuts import render
@@ -34,7 +33,7 @@ def show_all_pokemons(request):
     folium_map = folium.Map(location=MOSCOW_CENTER, zoom_start=12)
     now = localtime()
     for pokemon in pokemons:
-        for pokemon_entity in pokemon.pokemonentity_set.filter(
+        for pokemon_entity in pokemon.entities.filter(
             appeared_at__lte=now,
             disappeared_at__gte=now
         ):
@@ -73,7 +72,7 @@ def show_pokemon(request, pokemon_id):
     }
 
     folium_map = folium.Map(location=MOSCOW_CENTER, zoom_start=12)
-    for pokemon_entity in requested_pokemon.pokemonentity_set.all():
+    for pokemon_entity in requested_pokemon.entities.all():
         add_pokemon(
             folium_map,
             pokemon_entity.latitude,
