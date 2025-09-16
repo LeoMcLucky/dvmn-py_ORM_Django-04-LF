@@ -11,6 +11,8 @@ class Pokemon(models.Model):
     title_jp = models.CharField(max_length=200, blank=True)
     photo = models.ImageField(upload_to="pokemons", null=True)
     description = models.TextField(blank=True)
+    previous_evolution = models.ForeignKey(
+        'self', null=True, blank=True, on_delete=models.SET_NULL)
 
     def __str__(self):
         return f'{self.title}'

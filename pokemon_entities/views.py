@@ -72,6 +72,15 @@ def show_pokemon(request, pokemon_id):
         'title_en': requested_pokemon.title_en
     }
 
+    if requested_pokemon.previous_evolution:
+        pokemon['previous_evolution'] = {
+            'title_ru': requested_pokemon.previous_evolution.title,
+            'pokemon_id': requested_pokemon.previous_evolution.id,
+            'img_url': request.build_absolute_uri(
+                requested_pokemon.previous_evolution.photo.url
+            )
+        }
+
     folium_map = folium.Map(location=MOSCOW_CENTER, zoom_start=12)
     for pokemon_entity in requested_pokemon.entities.all():
         add_pokemon(
