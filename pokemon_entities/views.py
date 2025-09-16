@@ -59,8 +59,6 @@ def show_all_pokemons(request):
 
 
 def show_pokemon(request, pokemon_id):
-    # with open('pokemon_entities/pokemons.json', encoding='utf-8') as database:
-    #     pokemons = json.load(database)['pokemons']
     requested_pokemon = Pokemon.objects.filter(id=pokemon_id).first()
     if not requested_pokemon:
         return HttpResponseNotFound('<h1>Такой покемон не найден</h1>')
@@ -69,7 +67,9 @@ def show_pokemon(request, pokemon_id):
         'pokemon_id': requested_pokemon.id,
         'title_ru': requested_pokemon.title,
         'img_url': request.build_absolute_uri(requested_pokemon.photo.url),
-        'description': requested_pokemon.description
+        'description': requested_pokemon.description,
+        'title_jp': requested_pokemon.title_jp,
+        'title_en': requested_pokemon.title_en
     }
 
     folium_map = folium.Map(location=MOSCOW_CENTER, zoom_start=12)
