@@ -72,13 +72,22 @@ def show_pokemon(request, pokemon_id):
         'title_en': requested_pokemon.title_en
     }
 
-    if requested_pokemon.previous_evolution:
+    previous_evolution = requested_pokemon.previous_evolution
+    if previous_evolution:
         pokemon['previous_evolution'] = {
-            'title_ru': requested_pokemon.previous_evolution.title,
-            'pokemon_id': requested_pokemon.previous_evolution.id,
+            'title_ru': previous_evolution.title,
+            'pokemon_id': previous_evolution.id,
             'img_url': request.build_absolute_uri(
-                requested_pokemon.previous_evolution.photo.url
+                previous_evolution.photo.url
             )
+        }
+
+    next_evolution = requested_pokemon.next_evolutions.first()
+    if next_evolution:
+        pokemon['next_evolution'] = {
+            'title_ru': next_evolution.title,
+            'pokemon_id': next_evolution.id,
+            'img_url': request.build_absolute_uri(next_evolution.photo.url)
         }
 
     folium_map = folium.Map(location=MOSCOW_CENTER, zoom_start=12)

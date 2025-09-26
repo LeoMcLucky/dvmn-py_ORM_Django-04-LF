@@ -12,7 +12,12 @@ class Pokemon(models.Model):
     photo = models.ImageField(upload_to="pokemons", null=True)
     description = models.TextField(blank=True)
     previous_evolution = models.ForeignKey(
-        'self', null=True, blank=True, on_delete=models.SET_NULL)
+        'self',
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name='next_evolutions'
+    )
 
     def __str__(self):
         return f'{self.title}'
