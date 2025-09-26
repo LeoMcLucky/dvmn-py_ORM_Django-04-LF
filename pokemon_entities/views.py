@@ -91,12 +91,15 @@ def show_pokemon(request, pokemon_id):
         }
 
     folium_map = folium.Map(location=MOSCOW_CENTER, zoom_start=12)
-    for pokemon_entity in requested_pokemon.entities.all():
+    now = localtime()
+    for pokemon_entity in requested_pokemon.entities.filter(
+            appeared_at__lte=now,
+            disappeared_at__gte=now):
         add_pokemon(
             folium_map,
             pokemon_entity.latitude,
             pokemon_entity.longitude,
-            pokemon['img_url']
+            request.build_absolute_uri(requested_pokemon.photo.url)
         )
 
     return render(request, 'pokemon.html', context={
