@@ -14,21 +14,33 @@
 
 ![bulba evolution](https://dvmn.org/filer/canonical/1562265973/167/)
 
-### Как запустить
+### Как установить
 
-Для запуска сайта вам понадобится Python третьей версии.
+Рекомендуется использовать [virtualenv/venv](https://docs.python.org/3/library/venv.html) для изоляции проекта. 
 
-Скачайте код с GitHub. Затем установите зависимости
-
+Для запуска необходима версия [Python 3.11.*](https://www.python.org/downloads/).
+Затем используйте `pip` (или `pip3`, есть конфликт с Python2) для установки зависимостей:
 ```sh
 pip install -r requirements.txt
 ```
 
-Запустите разработческий сервер
+### Как запустить
 
+Скачайте код с GitHub. Затем установите зависимости
+1. Запускаем терминал - Terminal (macOS/Linux), Windows Terminal (cmd.exe).
+2. Переходим в директорий программы.
+3. Проверяем версию Python `python --version` и какие установлены библиотеки `pip freeze`.
+4. В случае успеха. Запускаем разработческий сервер.
 ```sh
-python3 manage.py runserver
+python manage.py runserver
 ```
+5. Перейдите на сайт по адресу [http://127.0.0.1:8000](http://127.0.0.1:8000).
+6. Для добавления других покемонов Вам необходимо стать [суперпользователем](https://developer.mozilla.org/ru/docs/Learn/Server-side/Django/Admin_site#Создание_суперпользователя).
+7. Запускаем создание суперпользователя.
+```sh
+python3 manage.py createsuperuser
+```
+8. Перейдите на сайт по адресу [http://127.0.0.1:8000/admin/](http://127.0.0.1:8000/admin/) для добавления других покемонов.
 
 ### Переменные окружения
 
