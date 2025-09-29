@@ -19,7 +19,6 @@ class Pokemon(models.Model):
     )
     photo = models.ImageField(
         upload_to="pokemons",
-        null=True,
         verbose_name='Изображение покемона'
     )
     description = models.TextField(blank=True, verbose_name='Описание')
