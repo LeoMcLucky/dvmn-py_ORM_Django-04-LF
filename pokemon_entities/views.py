@@ -2,7 +2,7 @@ import folium
 
 from django.http import HttpResponseNotFound
 from django.shortcuts import render
-from pokemon_entities.models import Pokemon, PokemonEntity
+from pokemon_entities.models import Pokemon
 from django.utils.timezone import localtime
 
 MOSCOW_CENTER = [55.751244, 37.618423]
@@ -87,7 +87,9 @@ def show_pokemon(request, pokemon_id):
         pokemon['next_evolution'] = {
             'title_ru': next_evolution.title,
             'pokemon_id': next_evolution.id,
-            'img_url': request.build_absolute_uri(next_evolution.photo.url)
+            'img_url': request.build_absolute_uri(
+                next_evolution.photo.url
+            )
         }
 
     folium_map = folium.Map(location=MOSCOW_CENTER, zoom_start=12)
