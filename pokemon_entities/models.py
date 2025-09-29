@@ -2,9 +2,6 @@ from django.db import models  # noqa F401
 from django.utils import timezone
 
 
-# your models here
-
-
 class Pokemon(models.Model):
     title = models.CharField(max_length=200, verbose_name='Название покемона')
     title_en = models.CharField(
